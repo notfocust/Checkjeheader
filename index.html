@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Header Check – Email header analyzer</title>
+	<meta name="description" content="Paste or upload an .eml email and analyze delivery hops, times and delays.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark">
+    <header class="header">
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode">☀️</button>
+    </header>
+
+    <main class="main-content">
+        <div class="logo-section">
+            <h1>Email Header Checker</h1>
+            <p><span id="typewriter" class="typewriter"></span></p>
+        </div>
+		<section class="input-card hero" id="drop-zone">
+			<input id="file-input" type="file" accept=".eml,.txt,.msg,text/plain" hidden>
+			<div id="drop-square" class="drop-square" aria-label="Drop .eml here">
+				<div class="drop-icon" aria-hidden="true">📩</div>
+				<div class="drop-text">Drag & drop your .eml here<br><small>or click to browse</small></div>
+			</div>
+			<textarea id="header-input" placeholder="Paste full email headers here" hidden></textarea>
+		</section>
+
+		<!-- Modal for results -->
+		<div id="results-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+			<div class="modal-backdrop" data-close="modal"></div>
+			<div class="modal-dialog" role="document" aria-labelledby="modal-title">
+				<div class="modal-header">
+					<h2 id="modal-title">Results</h2>
+                   <div class="modal-actions">
+                       <button id="preview-email-btn" class="button secondary" type="button" aria-label="Preview Email" title="Preview Email">📧 Preview Email</button>
+                       <button id="check-links-btn" class="button secondary" type="button" aria-label="Check Links" title="Check Links">🔗 Check Links</button>
+                       <button class="button ghost modal-close" type="button" aria-label="Close" title="Close" data-close="modal">✕</button>
+                   </div>
+				</div>
+				<div class="modal-body">
+					<section class="results" id="results" hidden>
+						<div class="summary" id="summary"></div>
+						<div class="auth-status" id="auth-status" hidden>
+							<div class="badges" id="auth-badges"></div>
+							<div class="auth-details" id="auth-details"></div>
+						</div>
+						<div class="table-wrap" style="margin-top:12px">
+							<h3 style="margin:10px 12px" id="header-fields-title">Header fields from:</h3>
+							<table id="fields-table" aria-label="Header fields">
+								<thead>
+									<tr>
+										<th>Field</th>
+										<th>Value</th>
+									</tr>
+								</thead>
+								<tbody></tbody>
+							</table>
+						</div>
+						<div class="table-wrap" style="margin-top:12px">
+							<h3 style="margin:10px 12px">Per-hop delay</h3>
+							<table id="hops-table" aria-label="Per-hop delay">
+								<thead>
+									<tr>
+										<th>#</th>
+										<th>From</th>
+										<th>By</th>
+										<th>Time UTC</th>
+										<th>Delay</th>
+									</tr>
+								</thead>
+								<tbody></tbody>
+							</table>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+	</main>
+
+	<div class="watermark">©BigBrainToolieWhoolie</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
+
